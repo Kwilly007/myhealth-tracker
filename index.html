@@ -11,7 +11,7 @@
 <body><main class="shell">
 <header class="header"><div class="brand"><img src="./icon-192.png" alt=""><span>MyHealth</span></div><div class="status" id="offlineStatus">Checking offline</div></header>
 <section class="view" id="view-home">
-<div class="hero"><div class="eyebrow">Personal health journal</div><h1>Your daily overview</h1><p class="muted">Track your meals, movement and measurements. Your records stay on this device.</p><div class="datebar"><button id="prev" aria-label="Previous day">‹</button><input id="day" type="date" aria-label="Log date"><button id="next" aria-label="Next day">›</button><button id="today" class="small">Today</button></div></div>
+<div class="hero"><div class="eyebrow">Personal health journal</div><h1>Your daily overview</h1><p class="muted">Track your meals, movement and measurements. Your records stay on this device. AI analysis sends only the selected meal photo when you request it.</p><div class="datebar"><button id="prev" aria-label="Previous day">‹</button><input id="day" type="date" aria-label="Log date"><button id="next" aria-label="Next day">›</button><button id="today" class="small">Today</button></div></div>
 <div class="section-head"><h2>Nutrition & activity</h2><span class="muted" id="dayLabel"></span></div><div class="grid" id="activityTiles"></div>
 <div class="section-head"><h2>Health measurements</h2><span class="muted">Latest on selected day</span></div><div class="grid" id="healthTiles"></div>
 <div class="section-head"><h2>Fasting journal</h2></div><div class="panel fast"><div><div class="muted" id="fastStatus">No active session</div><div class="timer" id="timer">00:00:00</div><div class="muted" id="fastLast"></div></div><button id="fastToggle" class="primary">Start timer</button></div>
@@ -19,7 +19,7 @@
 </section>
 <section class="view" id="view-trends" hidden><div class="eyebrow">Your records</div><h1>Trends</h1><p class="muted" style="margin:8px 0 20px">Compare recorded values without filling missing days with estimates.</p><div class="panel"><div class="controls"><div><label for="metric">Metric</label><select id="metric"></select></div><div><label for="period">Period</label><select id="period"><option value="week">7 days</option><option value="day">Selected day</option></select></div></div><label for="chartDate">Date / ending date</label><input id="chartDate" type="date"><h2 id="chartTitle" style="margin-top:20px"></h2><p class="muted" id="chartCaption"></p><div class="chart-wrap" id="chart"></div><div id="chartData"></div></div></section>
 <section class="view" id="view-history" hidden><div class="eyebrow">Your journal</div><h1>History</h1><p class="muted" style="margin:8px 0 16px">Browse, edit or remove your entries.</p><div class="panel"><label for="historyFilter">Show</label><select id="historyFilter"><option value="all">All records</option><option value="selected">Selected day</option></select><div id="historyEntries"></div></div></section>
-<section class="view" id="view-settings" hidden><div class="eyebrow">On your device</div><h1>Settings</h1><div class="section-head"><h2>Privacy & backups</h2></div><div class="panel"><p>Records and compressed food photos are saved in this browser's local storage. No health data is sent to GitHub or any AI service.</p><p class="muted" id="usage" style="margin:9px 0"></p><div class="note">Browser storage can be lost when you clear site data, switch phones or use private browsing. Export a backup regularly; treat it as sensitive health information.</div><div class="actions"><button id="export" class="primary">Export backup</button><button id="import">Restore backup</button><input id="importFile" type="file" accept=".json,application/json" hidden></div><button id="wipe" class="danger" style="margin-top:12px">Delete all local records</button></div><div class="section-head"><h2>Integrations</h2></div><div class="panel"><div class="feature"><span class="pill">Working</span><div><h3>Manual health tracking</h3><p class="muted">All forms, photos, timers, charts and backups work locally.</p></div></div><div class="feature"><span class="pill later">Not connected</span><div><h3>AI food photo estimation</h3><p class="muted">Attach a food photo now and enter calories manually when known. Automatic estimates would need a separate AI integration and consent.</p></div></div><div class="feature"><span class="pill later">Not connected</span><div><h3>Qx7 Pro / Health Connect</h3><p class="muted">No automatic watch data. A compatible native Android integration and permission to read health data would be required. Enter readings from your watch manually.</p></div></div></div><div class="panel"><h3>About</h3><p class="muted">MyHealth Tracker v1.1 · Metric units · No account or API key. A personal log, not a medical device or diagnosis tool. The timer records elapsed time, not fasting recommendations.</p><button id="install" style="margin-top:12px">Install app / instructions</button></div></section>
+<section class="view" id="view-settings" hidden><div class="eyebrow">On your device</div><h1>Settings</h1><div class="section-head"><h2>Privacy & backups</h2></div><div class="panel"><p>Records and compressed food photos are saved in this browser's local storage. No records are sent to GitHub. If you choose AI food analysis, the selected compressed photo is sent to your Cloudflare Worker and Workers AI. Other readings remain local.</p><p class="muted" id="usage" style="margin:9px 0"></p><div class="note">Browser storage can be lost when you clear site data, switch phones or use private browsing. Export a backup regularly; treat it as sensitive health information.</div><div class="actions"><button id="export" class="primary">Export backup</button><button id="import">Restore backup</button><input id="importFile" type="file" accept=".json,application/json" hidden></div><button id="wipe" class="danger" style="margin-top:12px">Delete all local records</button></div><div class="section-head"><h2>Integrations</h2></div><div class="panel"><div class="feature"><span class="pill">Working</span><div><h3>Manual health tracking</h3><p class="muted">All forms, photos, timers, charts and backups work locally.</p></div></div><div class="feature"><span class="pill later" id="aiPill">Not configured</span><div style="flex:1;min-width:0"><h3>AI food photo estimation</h3><p class="muted">Uses your Cloudflare Worker. Internet access required; manual logging still works offline.</p><label for="aiKey">Your Cloudflare API key</label><input id="aiKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter your private API key"><label style="display:flex;align-items:center;gap:8px"><input id="aiRemember" type="checkbox" style="width:auto">Remember on this device</label><p class="muted">Only remember the key on a trusted device. It is stored locally in browser storage, not encrypted or included in backups.</p><div class="actions" style="margin-top:10px"><button id="aiSaveKey" class="primary small">Save key</button><button id="aiForgetKey" class="small">Forget key</button></div><p id="aiKeyStatus" class="muted" role="status" style="margin-top:8px"></p></div></div><div class="feature"><span class="pill later">Not connected</span><div><h3>Qx7 Pro / Health Connect</h3><p class="muted">No automatic watch data. A compatible native Android integration and permission to read health data would be required. Enter readings from your watch manually.</p></div></div></div><div class="panel"><h3>About</h3><p class="muted">MyHealth Tracker v2.0 · Metric units · Optional AI integration. A personal log, not a medical device or diagnosis tool. The timer records elapsed time, not fasting recommendations.</p><button id="install" style="margin-top:12px">Install app / instructions</button></div></section>
 </main>
 <nav class="bottom" aria-label="Main navigation"><button data-nav="home" class="active"><span>⌂</span>Today</button><button data-nav="trends"><span>▥</span>Trends</button><button data-nav="history"><span>≡</span>History</button><button data-nav="settings"><span>⚙</span>Settings</button></nav>
 <dialog id="logDialog"><form id="logForm"><div class="dialog-header"><h2 id="formTitle"></h2><button type="button" class="small" id="closeDialog" aria-label="Close">✕</button></div><div id="formFields"></div><div class="form-error" id="formError" role="alert"></div><div class="form-actions"><button type="button" id="cancelDialog">Cancel</button><button class="primary" id="saveEntry" type="submit">Save entry</button></div></form></dialog>
@@ -28,8 +28,73 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const KEY='myhealth-tracker-v1';
+const AI_KEY_STORAGE='myhealth-ai-key-v2';
+const AI_URL='https://myhealth-ai.okratom.workers.dev/';
+let aiKey='', aiRemember=false;
+try {aiKey=localStorage.getItem(AI_KEY_STORAGE)||'';aiRemember=!!aiKey;} catch {}
+function refreshAISettings(){
+  $('aiKey').value='';
+  $('aiKey').placeholder=aiKey?'Key saved — enter a new key to replace':'Enter your private API key';
+  $('aiRemember').checked=aiRemember;
+  $('aiPill').textContent=aiKey?'Configured':'Not configured';
+  $('aiPill').classList.toggle('later',!aiKey);
+  $('aiKeyStatus').textContent=aiKey?(aiRemember?'Key saved on this device.':'Key saved for this app session.'):'No key saved. AI remains optional.';
+}
+$('aiSaveKey').onclick=()=>{
+  const next=$('aiKey').value.trim()||aiKey;
+  if(!next){$('aiKeyStatus').textContent='Enter your private API key first.';return;}
+  if(next.length>512||/[^\x21-\x7E]/.test(next)){$('aiKeyStatus').textContent='Use your original API key without spaces.';return;}
+  try {
+    if($('aiRemember').checked)localStorage.setItem(AI_KEY_STORAGE,next);
+    else localStorage.removeItem(AI_KEY_STORAGE);
+  }catch {$('aiKeyStatus').textContent='Could not update browser storage. Try again.';return;}
+  aiKey=next;aiRemember=$('aiRemember').checked;refreshAISettings();notify('AI key saved');
+};
+$('aiForgetKey').onclick=()=>{
+  try{localStorage.removeItem(AI_KEY_STORAGE)}catch{$('aiKeyStatus').textContent='Could not remove the saved key from browser storage.';return}
+  aiKey='';aiRemember=false;refreshAISettings();notify('AI key forgotten');
+};
+refreshAISettings();
+function parseEstimate(raw){
+  let x=raw;
+  if(typeof x==='string'){
+    const cleaned=x.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');
+    try{x=JSON.parse(cleaned)}catch{
+      const first=cleaned.indexOf('{'),last=cleaned.lastIndexOf('}');
+      if(first<0||last<=first)throw Error('The AI did not return usable nutrition estimates. Try another photo or enter details manually.');
+      try{x=JSON.parse(cleaned.slice(first,last+1))}catch{throw Error('The AI returned an unreadable estimate. Try another photo or enter details manually.')}
+    }
+  }
+  if(!x||typeof x!=='object'||Array.isArray(x))throw Error('The AI returned an unreadable estimate.');
+  if(x.error||x.food===false)throw Error('The AI could not identify food. Try a clearer meal photo.');
+  if(typeof x.food!=='string'||!x.food.trim())throw Error('The AI did not identify a meal. Try a clearer photo.');
+  const fields={meal:x.food.trim().slice(0,160)};
+  for(const [key,max,decimals] of [['calories',50000,0],['portion_grams',20000,0],['protein_g',5000,1],['carbs_g',5000,1],['fat_g',5000,1]]){
+    const value=x[key];
+    if(value===null||value===undefined||value==='')continue;
+    if(typeof value!=='number'&&!(typeof value==='string'&&/^\d+(?:\.\d+)?$/.test(value.trim())))continue;
+    const n=Number(value);
+    if(Number.isFinite(n)&&n>=0&&n<=max)fields[key]=Number(n.toFixed(decimals));
+  }
+  if(!Object.hasOwn(fields,'calories'))throw Error('The AI did not return a usable calorie estimate. Enter calories manually or try another photo.');
+  return {fields,notes:typeof x.notes==='string'?x.notes.slice(0,350):''};
+}
+async function requestEstimate(image,key,signal){
+  let response;
+  try {response=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json','X-API-Key':key},body:JSON.stringify({image}),cache:'no-store',credentials:'omit',redirect:'error',signal});}
+  catch(e){if(signal.aborted)throw Error('Analysis cancelled or timed out. You can try again.');throw Error('Could not reach MyHealth AI. Check internet access and try again.');}
+  if(response.status===401||response.status===403)throw Error('API key rejected. Check your key in Settings.');
+  if(response.status===429)throw Error('AI usage limit reached. Try later or log manually.');
+  if(response.status===413)throw Error('Photo too large. Try a smaller picture.');
+  if(response.status===400)throw Error('The Worker rejected this photo. Try a different picture.');
+  if(!response.ok)throw Error('AI server error ('+response.status+'). Try later or log manually.');
+  let data;
+  try{data=await response.json()}catch{throw Error('The AI server returned an invalid response.');}
+  if(!data||data.success!==true)throw Error('The AI server could not analyze the photo.');
+  return parseEstimate(data.result);
+}
 const defs={
-food:{name:'Calories',icon:'◉',accent:'#ffcf80',unit:'kcal',action:'Log meal',fields:[['meal','Meal or food','text',true],['calories','Calories (kcal, if known)','number',false,0,50000,1]]},
+food:{name:'Calories',icon:'◉',accent:'#ffcf80',unit:'kcal',action:'Log meal',fields:[['meal','Meal or food','text',true],['calories','Calories (kcal, if known)','number',false,0,50000,1],['portion_grams','Portion (g, optional)','number',false,0,20000,1],['protein_g','Protein (g, optional)','number',false,0,5000,.1],['carbs_g','Carbohydrates (g, optional)','number',false,0,5000,.1],['fat_g','Fat (g, optional)','number',false,0,5000,.1]]},
 water:{name:'Water',icon:'◒',accent:'#85bbff',unit:'L',action:'Log water',fields:[['ml','Water (mL)','number',true,1,10000,1]]},
 steps:{name:'Steps',icon:'↗',accent:'#79e3bc',unit:'steps',action:'Log steps',fields:[['steps','Additional steps (not daily total)','number',true,0,200000,1]]},
 sleep:{name:'Sleep',icon:'☾',accent:'#b9adff',unit:'h',action:'Log sleep',fields:[['hours','Sleep duration (hours)','number',true,0.1,24,.1]]},
@@ -52,41 +117,87 @@ function dayEntries(type,day){return sortEntries(state.entries.filter(e=>e.type=
 function aggregate(type,xs){if(!xs.length)return null;const sum=k=>xs.reduce((s,e)=>s+(Number(e[k])||0),0);switch(type){case 'food':return xs.some(e=>typeof e.calories==='number')?sum('calories'):null;case 'water':return sum('ml')/1000;case 'steps':return sum('steps');case 'sleep':case 'fast':return sum('hours');case 'bp':return [xs[0].sys,xs[0].dia];case 'heart':return xs[0].bpm;case 'weight':return xs[0].kg}}
 function valText(v){return v===null?'—':Array.isArray(v)?v.map(fmt).join('/'):fmt(v)}
 function tile(type){const d=defs[type],xs=dayEntries(type,$('day').value),v=aggregate(type,xs);let t=el('article',undefined,'tile');t.style.setProperty('--accent',d.accent);let top=el('div',undefined,'tile-top');top.append(el('span',d.name,'muted'),el('span',d.icon,'glyph'));let value=el('div',valText(v),'value');let unit=el('span',' '+d.unit,'unit');value.append(unit);let note=type==='food'&&xs.some(e=>e.calories===null)?xs.filter(e=>e.calories===null).length+' meal(s) without calorie estimate':xs.length?xs.length+' '+(xs.length===1?'entry':'entries'):'No entries';let b=el('button','+ '+d.action,'small');b.onclick=()=>openForm(type);t.append(top,value,el('div',note,'muted'),b);if(type==='water'){let quick=el('button','+ 250 mL','small');quick.onclick=()=>{const e={id:id(),type:'water',date:$('day').value,time:new Date().toTimeString().slice(0,5),created:Date.now(),ml:250};if(save({...state,entries:[...state.entries,e]})){render();notify('250 mL recorded')}};t.append(quick)}return t}
-function entryDetails(e){switch(e.type){case 'food':return e.meal+' · '+(e.calories===null?'Calories not entered':fmt(e.calories)+' kcal');case 'water':return fmt(e.ml)+' mL';case 'steps':return fmt(e.steps)+' steps';case 'sleep':case 'fast':return fmt(e.hours)+' h';case 'bp':return e.sys+'/'+e.dia+' mmHg';case 'heart':return e.bpm+' bpm';case 'weight':return fmt(e.kg)+' kg'}}
-function showEntries(root,xs){root.replaceChildren();if(!xs.length){root.append(el('div','No records yet. Add your first entry from Today.','empty'));return}for(const e of sortEntries(xs)){const row=el('div',undefined,'entry');if(e.photo){let im=el('img');im.src=e.photo;im.alt='Meal photo';row.append(im)}let main=el('div',undefined,'entry-main');main.append(el('div',defs[e.type].name+' · '+fmtDate(e.date)+' '+e.time,'muted'),el('strong',entryDetails(e)));let edit=el('button','Edit','small');edit.onclick=()=>openForm(e.type,e);let del=el('button','✕','small danger');del.setAttribute('aria-label','Delete '+defs[e.type].name+' entry');del.onclick=()=>{if(confirm('Delete this record?')&&save({...state,entries:state.entries.filter(x=>x.id!==e.id)})){render();notify('Record deleted')}};row.append(main,edit,del);root.append(row)}}
-let editing=null,formType=null,photo=null,photoPending=false,formSession=0;
-function openForm(type,existing=null){const session=++formSession;editing=existing;formType=type;photo=existing?.photo||null;photoPending=false;$('formTitle').textContent=existing?'Edit '+defs[type].name:defs[type].action;$('formError').textContent='';$('saveEntry').disabled=false;let box=$('formFields');box.replaceChildren();function field(key,title,kind,required,min,max,step,value){let label=el('label',title);label.htmlFor='field-'+key;let inp=el('input');inp.id='field-'+key;inp.name=key;inp.type=kind;inp.required=required;if(kind==='number'){inp.inputMode=step===1?'numeric':'decimal';inp.min=min;inp.max=max;inp.step=step}if(kind==='text')inp.maxLength=160;inp.value=value??'';box.append(label,inp);return inp}
+function entryDetails(e){switch(e.type){case 'food':return e.meal+' · '+(e.calories===null?'Calories not entered':fmt(e.calories)+' kcal')+(e.aiEstimate?' (AI estimate)':'');case 'water':return fmt(e.ml)+' mL';case 'steps':return fmt(e.steps)+' steps';case 'sleep':case 'fast':return fmt(e.hours)+' h';case 'bp':return e.sys+'/'+e.dia+' mmHg';case 'heart':return e.bpm+' bpm';case 'weight':return fmt(e.kg)+' kg'}}
+function showEntries(root,xs){root.replaceChildren();if(!xs.length){root.append(el('div','No records yet. Add your first entry from Today.','empty'));return}for(const e of sortEntries(xs)){const row=el('div',undefined,'entry');if(e.photo){let im=el('img');im.src=e.photo;im.alt='Meal photo';row.append(im)}let main=el('div',undefined,'entry-main');main.append(el('div',defs[e.type].name+' · '+fmtDate(e.date)+' '+e.time,'muted'),el('strong',entryDetails(e)));if(e.type==='food'){
+  const extra=[['portion_grams',' g portion'],['protein_g',' g protein'],['carbs_g',' g carbs'],['fat_g',' g fat']].filter(([k])=>Number.isFinite(e[k])).map(([k,label])=>fmt(e[k])+label);
+  if(extra.length)main.append(el('div',extra.join(' · '),'muted'));
+}let edit=el('button','Edit','small');edit.onclick=()=>openForm(e.type,e);let del=el('button','✕','small danger');del.setAttribute('aria-label','Delete '+defs[e.type].name+' entry');del.onclick=()=>{if(confirm('Delete this record?')&&save({...state,entries:state.entries.filter(x=>x.id!==e.id)})){render();notify('Record deleted')}};row.append(main,edit,del);root.append(row)}}
+let editing=null,formType=null,photo=null,photoPending=false,aiPending=false,aiEstimate=false,formGeneration=0,aiController=null;
+function openForm(type,existing=null){const generation=++formGeneration;editing=existing;formType=type;photo=existing?.photo||null;photoPending=false;aiPending=false;aiEstimate=!!existing?.aiEstimate;$('formTitle').textContent=existing?'Edit '+defs[type].name:defs[type].action;$('formError').textContent='';$('saveEntry').disabled=false;let box=$('formFields');box.replaceChildren();function field(key,title,kind,required,min,max,step,value){let label=el('label',title);label.htmlFor='field-'+key;let inp=el('input');inp.id='field-'+key;inp.name=key;inp.type=kind;inp.required=required;if(kind==='number'){inp.inputMode=step===1?'numeric':'decimal';inp.min=min;inp.max=max;inp.step=step}if(kind==='text')inp.maxLength=160;inp.value=value??'';box.append(label,inp);return inp}
 field('date','Date','date',true,undefined,undefined,undefined,existing?.date||$('day').value);field('time','Time','time',true,undefined,undefined,undefined,existing?.time||new Date().toTimeString().slice(0,5));for(const f of defs[type].fields)field(f[0],f[1],f[2],f[3],f[4],f[5],f[6],existing?.[f[0]]);
 if(type==='food'){
-  const heading=el('label','Food photo (optional)');
-  const actions=el('div',undefined,'actions');actions.setAttribute('role','group');actions.setAttribute('aria-label','Food photo options');
-  const camera=el('input');camera.type='file';camera.accept='image/*';camera.setAttribute('capture','environment');camera.id='photoCamera';camera.hidden=true;
-  const gallery=el('input');gallery.type='file';gallery.accept='image/*';gallery.id='photoGallery';gallery.hidden=true;
-  const take=el('button','📷 Take photo');take.type='button';
-  const upload=el('button','Upload photo');upload.type='button';
+  const photoBox=el('section');photoBox.style.marginTop='14px';
+  const heading=el('h3','Food photo (optional)');
+  const camera=el('input');camera.type='file';camera.accept='image/*';camera.setAttribute('capture','environment');camera.id='cameraFile';camera.hidden=true;
+  const gallery=el('input');gallery.type='file';gallery.accept='image/*';gallery.id='photoFile';gallery.hidden=true;
+  const buttons=el('div',undefined,'actions');buttons.style.marginTop='10px';
+  const take=el('button','Take photo','small');take.type='button';take.onclick=()=>camera.click();
+  const upload=el('button','Choose from gallery','small');upload.type='button';upload.onclick=()=>gallery.click();
+  buttons.append(take,upload);
   const preview=el('img');preview.className='preview';preview.alt='Selected meal photo';
   const remove=el('button','Remove photo','small');remove.type='button';
-  function update(){preview.hidden=!photo;preview.style.display=photo?'block':'none';if(photo)preview.src=photo;else preview.removeAttribute('src');remove.hidden=!photo}
-  function busy(value){photoPending=value;take.disabled=upload.disabled=remove.disabled=$('saveEntry').disabled=value}
-  take.onclick=()=>{camera.value='';camera.click()};
-  upload.onclick=()=>{gallery.value='';gallery.click()};
-  remove.onclick=()=>{photo=null;camera.value=gallery.value='';$('formError').textContent='';update()};
-  async function selectPhoto(input){
-    const file=input.files[0];if(!file||photoPending)return;
-    busy(true);$('formError').textContent='Preparing photo…';
-    try{const result=await compressImage(file);if(session!==formSession||!$('logDialog').open)return;photo=result;update();$('formError').textContent=''}
-    catch(e){if(session===formSession&&$('logDialog').open)$('formError').textContent='Could not read this photo. Try a different image.'}
-    finally{if(session===formSession&&$('logDialog').open)busy(false);input.value=''}
+  const analyze=el('button','Analyze food with AI','primary');analyze.type='button';analyze.style.cssText='width:100%;margin-top:10px';
+  const status=el('p','','muted');status.setAttribute('role','status');status.style.marginTop='8px';
+  const resultBox=el('div',undefined,'note');resultBox.hidden=true;
+  const resultText=el('p');const apply=el('button','Use estimates','small');apply.type='button';apply.style.marginTop='8px';
+  resultBox.append(resultText,apply);
+  let result=null,selected=0;
+  function clearResult(){result=null;resultBox.hidden=true;status.textContent='';}
+  function update(){
+    preview.hidden=!photo;preview.style.display=photo?'block':'none';
+    if(photo)preview.src=photo;else preview.removeAttribute('src');
+    remove.hidden=!photo;remove.disabled=photoPending||aiPending;
+    take.disabled=upload.disabled=photoPending||aiPending;
+    analyze.disabled=photoPending||aiPending||!photo;apply.disabled=aiPending||photoPending;
+    analyze.textContent=aiPending?'Analyzing food…':'Analyze food with AI';
+    $('saveEntry').disabled=photoPending||aiPending;
   }
-  camera.onchange=()=>selectPhoto(camera);gallery.onchange=()=>selectPhoto(gallery);
-  actions.append(take,upload);update();
-  box.append(heading,actions,camera,gallery,preview,remove,el('p','Photo stays on this device. AI estimation is not connected; enter calories yourself if known.','note'));
+  remove.onclick=()=>{photo=null;selected++;gallery.value=camera.value='';clearResult();update()};
+  async function pick(input){
+    const file=input.files[0];if(!file)return;
+    const token=++selected;clearResult();photoPending=true;update();status.textContent='Preparing photo…';
+    try{const img=await compressImage(file);if(generation!==formGeneration||token!==selected)return;photo=img;status.textContent='Photo ready.'}
+    catch{if(generation===formGeneration&&token===selected)status.textContent='Could not read the photo. Try another image.'}
+    finally{if(generation===formGeneration&&token===selected){photoPending=false;update()}input.value=''}
+  }
+  camera.onchange=()=>pick(camera);gallery.onchange=()=>pick(gallery);
+  analyze.onclick=async()=>{
+    if(!photo||aiPending||photoPending)return;
+    clearResult();
+    if(!aiKey){status.textContent='Set your API key in Settings first. Close this form and open Settings.';return}
+    if(!navigator.onLine){status.textContent='You are offline. Connect to the internet or enter your meal manually.';return}
+    if(!confirm('Send this compressed meal photo to your Cloudflare Worker and Workers AI for an approximate nutrition estimate?'))return;
+    aiPending=true;update();status.textContent='Analyzing… this may take a moment.';
+    const current=selected, controller=new AbortController();aiController=controller;
+    const timeout=setTimeout(()=>controller.abort(),60000);
+    try{
+      const estimate=await requestEstimate(photo,aiKey,controller.signal);
+      if(generation!==formGeneration||current!==selected)return;
+      result=estimate;
+      const f=estimate.fields;
+      const summary=[f.meal,fmt(f.calories)+' kcal'];
+      for(const [k,l] of [['portion_grams','g portion'],['protein_g','g protein'],['carbs_g','g carbs'],['fat_g','g fat']])if(Number.isFinite(f[k]))summary.push(fmt(f[k])+' '+l);
+      resultText.textContent=summary.join(' · ')+(estimate.notes?' — '+estimate.notes:'')+'. Approximate values only.';
+      resultBox.hidden=false;status.textContent='Estimate ready. Review it before applying and saving.';
+    }catch(e){if(generation===formGeneration&&current===selected)status.textContent=e.message||'Analysis failed. Try again.'}
+    finally{clearTimeout(timeout);if(generation===formGeneration&&aiController===controller){aiController=null;aiPending=false;update()}}
+  };
+  apply.onclick=()=>{
+    if(!result)return;
+    for(const k of ['meal','calories','portion_grams','protein_g','carbs_g','fat_g'])$('field-'+k).value=result.fields[k]??'';
+    aiEstimate=true;resultBox.hidden=true;result=null;status.textContent='Estimates inserted. Correct any values before saving.';
+  };
+  photoBox.append(heading,camera,gallery,buttons,preview,remove,analyze,status,resultBox,el('p','Only the selected compressed photo is sent to Cloudflare when you approve AI analysis. Photos and entries otherwise stay local. Estimates are approximate; use labels or measured portions when available.','note'));
+  // Show camera, gallery and AI first, before editable nutrition fields.
+  box.insertBefore(photoBox,$('field-meal').previousSibling);
+  update();
 }
 if(type==='steps')box.append(el('p','Log the number of new steps since the previous entry. If using a daily watch total, enter it only once or edit your existing entry.','note'));
 $('logDialog').showModal()}
-function compressImage(file){return new Promise((resolve,reject)=>{if(file.type&&!file.type.startsWith('image/'))return reject(Error('Not image'));let img=new Image(),url=URL.createObjectURL(file);img.onerror=()=>{URL.revokeObjectURL(url);reject(Error('decode'))};img.onload=()=>{try{let canvas=document.createElement('canvas'),scale=Math.min(1,640/Math.max(img.width,img.height));canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));let c=canvas.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,canvas.width,canvas.height);c.drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',.65))}catch(e){reject(e)}finally{URL.revokeObjectURL(url)}};img.src=url})}
-$('logForm').onsubmit=e=>{e.preventDefault();if(photoPending)return;let fd=new FormData(e.target),entry={id:editing?.id||id(),type:formType,date:fd.get('date'),time:fd.get('time'),created:editing?.created||Date.now()};for(const f of defs[formType].fields){let v=fd.get(f[0]);entry[f[0]]=f[2]==='number'?(v===''?null:Number(v)):String(v).trim();if(f[3]&&(entry[f[0]]===null||entry[f[0]]==='')){$('formError').textContent='Please complete '+f[1];return}}if(formType==='food'&&photo)entry.photo=photo;let entries=editing?state.entries.map(x=>x.id===editing.id?entry:x):[...state.entries,entry];if(save({...state,entries})){ $('day').value=entry.date;$('chartDate').value=entry.date;$('logDialog').close();render();notify('Entry saved on this device')}else $('formError').textContent='Entry not saved. Free some storage or remove the photo and retry.'};
+function compressImage(file){return new Promise((resolve,reject)=>{if(!file.type.startsWith('image/'))return reject(Error('Not image'));let img=new Image(),url=URL.createObjectURL(file);img.onerror=()=>{URL.revokeObjectURL(url);reject(Error('decode'))};img.onload=()=>{try{let canvas=document.createElement('canvas'),scale=Math.min(1,640/Math.max(img.width,img.height));canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));let c=canvas.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,canvas.width,canvas.height);c.drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',.65))}catch(e){reject(e)}finally{URL.revokeObjectURL(url)}};img.src=url})}
+$('logForm').onsubmit=e=>{e.preventDefault();if(photoPending||aiPending)return;let fd=new FormData(e.target),entry={id:editing?.id||id(),type:formType,date:fd.get('date'),time:fd.get('time'),created:editing?.created||Date.now()};for(const f of defs[formType].fields){let v=fd.get(f[0]);entry[f[0]]=f[2]==='number'?(v===''?null:Number(v)):String(v).trim();if(f[3]&&(entry[f[0]]===null||entry[f[0]]==='')){$('formError').textContent='Please complete '+f[1];return}}if(formType==='food'){if(photo)entry.photo=photo;if(aiEstimate)entry.aiEstimate=true;}let entries=editing?state.entries.map(x=>x.id===editing.id?entry:x):[...state.entries,entry];if(save({...state,entries})){ $('day').value=entry.date;$('chartDate').value=entry.date;$('logDialog').close();render();notify('Entry saved on this device')}else $('formError').textContent='Entry not saved. Free some storage or remove the photo and retry.'};
 $('closeDialog').onclick=$('cancelDialog').onclick=()=>$('logDialog').close();
+$('logDialog').addEventListener('close',()=>{formGeneration++;aiController?.abort();aiController=null;aiPending=false;photoPending=false;});
 function tick(){let now=Date.now(),active=state.activeFast!==null;let sec=active?Math.max(0,Math.floor((now-state.activeFast)/1000)):0;let pad=n=>String(n).padStart(2,'0');$('timer').textContent=pad(Math.floor(sec/3600))+':'+pad(Math.floor(sec/60)%60)+':'+pad(sec%60);$('fastStatus').textContent=active?'Started '+new Date(state.activeFast).toLocaleString():'No active session';$('fastToggle').textContent=active?'End & save':'Start timer';let xs=sortEntries(state.entries.filter(e=>e.type==='fast'));$('fastLast').textContent=xs.length?'Last recorded: '+fmt(xs[0].hours)+' h':''}
 $('fastToggle').onclick=()=>{if(state.activeFast===null){if(save({...state,activeFast:Date.now()})){tick();notify('Timer started')}}else{let end=new Date(),ms=end.getTime()-state.activeFast;let entry={id:id(),type:'fast',date:localDay(end),time:end.toTimeString().slice(0,5),created:end.getTime(),hours:Math.max(0,Number((ms/3600000).toFixed(4)))};if(save({entries:[...state.entries,entry],activeFast:null})){render();notify('Fasting duration saved')}}};
 function chartRender(){const type=$('metric').value||'food',d=defs[type],day=$('chartDate').value||localDay(),weekly=$('period').value==='week';let data=[];if(weekly){for(let i=-6;i<=0;i++){let dt=shift(day,i),xs=dayEntries(type,dt);data.push({label:fmtDate(dt),short:dt.slice(5),v:aggregate(type,xs),notes:type==='food'&&xs.some(e=>e.calories===null)?'Partial / unknown':''})}}else{let xs=dayEntries(type,day);if(['bp','heart','weight'].includes(type)){data=xs.reverse().map(e=>({label:e.time,short:e.time,v:aggregate(type,[e]),notes:''}))}else{for(let i=0;i<24;i+=4){let subset=xs.filter(e=>Number(e.time.slice(0,2))>=i&&Number(e.time.slice(0,2))<i+4);let short=String(i).padStart(2,'0')+':00';data.push({label:short+'–'+String(i+3).padStart(2,'0')+':59',short,v:aggregate(type,subset),notes:type==='food'&&subset.some(e=>e.calories===null)?'Partial / unknown':''})}}}
@@ -101,7 +212,7 @@ for(let [k,d] of Object.entries(defs)){let opt=el('option',d.name);opt.value=k;$
 $('metric').onchange=$('period').onchange=$('chartDate').onchange=chartRender;$('historyFilter').onchange=render;
 $('export').onclick=()=>{let blob=new Blob([JSON.stringify({version:1,...state},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='MyHealth-backup-'+localDay()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Backup download requested')};
 $('import').onclick=()=>$('importFile').click();
-function validate(s){if(s.version!==1||!Array.isArray(s.entries)||s.entries.length>50000||!(s.activeFast===null||Number.isFinite(s.activeFast)&&s.activeFast>0&&s.activeFast<=Date.now()))throw Error('Invalid backup');let ids=new Set();for(let x of s.entries){if(!x||!Object.hasOwn(defs,x.type)||typeof x.id!=='string'||ids.has(x.id)||!/^\d{4}-\d{2}-\d{2}$/.test(x.date)||!Number.isFinite(Date.parse(x.date))||!/^([01]\d|2[0-3]):[0-5]\d$/.test(x.time)||!Number.isFinite(x.created))throw Error('Invalid entry');ids.add(x.id);for(let f of defs[x.type].fields){let v=x[f[0]];if(f[2]==='number'&&!(v===null&&!f[3]||Number.isFinite(v)&&v>=(x.type==='fast'?0:f[4])&&v<=(x.type==='fast'?1e6:f[5])))throw Error('Invalid measurement');if(f[2]==='text'&&(typeof v!=='string'||!v.trim()||v.length>160))throw Error('Invalid text')}if(x.photo!==undefined&&(typeof x.photo!=='string'||!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x.photo)))throw Error('Invalid photo')}return {entries:s.entries,activeFast:s.activeFast}}
+function validate(s){if(s.version!==1||!Array.isArray(s.entries)||s.entries.length>50000||!(s.activeFast===null||Number.isFinite(s.activeFast)&&s.activeFast>0&&s.activeFast<=Date.now()))throw Error('Invalid backup');let ids=new Set();for(let x of s.entries){if(!x||!Object.hasOwn(defs,x.type)||typeof x.id!=='string'||ids.has(x.id)||!/^\d{4}-\d{2}-\d{2}$/.test(x.date)||!Number.isFinite(Date.parse(x.date))||!/^([01]\d|2[0-3]):[0-5]\d$/.test(x.time)||!Number.isFinite(x.created))throw Error('Invalid entry');ids.add(x.id);for(let f of defs[x.type].fields){let v=x[f[0]];if(x.type==='food'&&!f[3]&&v===undefined&&['portion_grams','protein_g','carbs_g','fat_g'].includes(f[0]))continue;if(f[2]==='number'&&!(v===null&&!f[3]||Number.isFinite(v)&&v>=(x.type==='fast'?0:f[4])&&v<=(x.type==='fast'?1e6:f[5])))throw Error('Invalid measurement');if(f[2]==='text'&&(typeof v!=='string'||!v.trim()||v.length>160))throw Error('Invalid text')}if(x.photo!==undefined&&(typeof x.photo!=='string'||!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x.photo)))throw Error('Invalid photo')}return {entries:s.entries,activeFast:s.activeFast}}
 $('importFile').onchange=async()=>{let f=$('importFile').files[0];if(!f)return;try{if(f.size>20*1024*1024)throw Error('Too large');let data=validate(JSON.parse(await f.text()));if(confirm('Replace all current records with '+data.entries.length+' backup entries?')){let old=storageOK;storageOK=true;if(save(data)){render();notify('Backup restored')}else storageOK=old}}catch(e){notify('Invalid or unsupported MyHealth backup. Nothing was changed.')}finally{$('importFile').value=''}};
 $('wipe').onclick=()=>{if(confirm('Permanently delete all MyHealth records and photos on this device? Export a backup first if needed.')){let old=storageOK;storageOK=true;if(save({entries:[],activeFast:null})){render();notify('Local records deleted')}else storageOK=old}};
 let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});$('install').onclick=async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null}else alert('In Chrome, open the three-dot menu and select Add to Home screen or Install app. If you already installed it, open it from your home screen.')};
